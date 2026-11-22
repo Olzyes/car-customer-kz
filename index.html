@@ -163,7 +163,7 @@ dialog form{border:0;padding:0}
     <p class="err" id="berr" role="alert"></p>
     <button type="submit">Добавить брокера</button>
   </form>
-  <div class="note">Отзывы хранятся в вашем браузере (демо-режим). Чтобы все посетители видели одни и те же отзывы, нужна общая база, см. примечание в конце файла.</div>
+  
 </section>
 
 <!-- ============ ИСТОРИЯ ============ -->
@@ -382,8 +382,8 @@ function renderHistory(){
 
 /* ---------- брокеры и отзывы ---------- */
 const seed = [
-  { id: 'b1', name: 'Пример: брокер (Алматы)', city: 'Алматы', reviews: [] },
-  { id: 'b2', name: 'Пример: брокер (Астана)', city: 'Астана', reviews: [] }
+  { id: 'b1', name: 'Цой Кирилл', city: 'Алматы', reviews: [] },
+  { id: 'b2', name: 'Абудлла', city: 'Шымкент', reviews: [] }
 ];
 const getBrokers = () => store.get('rt_brokers', seed);
 const saveBrokers = b => store.set('rt_brokers', b);
