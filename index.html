@@ -4,30 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор растаможки авто в Казахстане 2026: пошлина, НДС, утильсбор</title>
-<meta name="description" content="Рассчитайте растаможку авто в Казахстане в 2026 году: пошлина, НДС 16%, утильсбор, акциз и регистрация. Бесплатный онлайн-калькулятор с расшифровкой.">
+<meta name="description" content="Рассчитайте растаможку авто в Казахстане в 2026 году: пошлина, НДС 16%, утильсбор, акциз и регистрация. Отзывы о брокерах и история расчётов.">
 <meta property="og:title" content="Калькулятор растаможки авто в Казахстане 2026">
-<meta property="og:description" content="Пошлина, НДС, утильсбор, акциз и регистрация в одной квитанции.">
+<meta property="og:description" content="Пошлина, НДС, утильсбор, акциз и регистрация в одной квитанции. Отзывы о брокерах.">
 <meta property="og:type" content="website">
 <style>
-:root{--bg:#eef1f4;--card:#fff;--ink:#0f1b2d;--mute:#5a6678;--line:#d5dbe3;--acc:#1456d9;--acc-ink:#fff;--stamp:#c8372d;--note:#fff6dc;--note-ink:#5e4600}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1118;--card:#151b25;--ink:#e8edf5;--mute:#93a0b4;--line:#2a3342;--acc:#6b9bff;--acc-ink:#0a1530;--stamp:#ff7a6e;--note:#2a2410;--note-ink:#f0d48a}}
+:root{--bg:#eef1f4;--card:#fff;--ink:#0f1b2d;--mute:#5a6678;--line:#d5dbe3;--acc:#1456d9;--acc-ink:#fff;--stamp:#c8372d;--note:#fff6dc;--note-ink:#5e4600;--c1:#1456d9;--c2:#0f1b2d;--c3:#c8372d;--c4:#e0a100;--c5:#2e9e6b}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1118;--card:#151b25;--ink:#e8edf5;--mute:#93a0b4;--line:#2a3342;--acc:#6b9bff;--acc-ink:#0a1530;--stamp:#ff7a6e;--note:#2a2410;--note-ink:#f0d48a;--c1:#6b9bff;--c2:#e8edf5;--c3:#ff7a6e;--c4:#f0c040;--c5:#5fd3a0}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:1.65rem;line-height:1.2;margin:8px 0 8px;letter-spacing:-.01em}
-h2{font-size:1.2rem;margin:36px 0 10px}
+main{max-width:680px;margin:0 auto;padding:12px 16px 48px}
+h1{font-size:2rem;line-height:1.15;margin:20px 0 10px;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:32px 0 10px}
 p{margin:0 0 12px}
+[hidden]{display:none!important}
 .lead{color:var(--mute);margin-bottom:20px}
-form,.receipt,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+form,.receipt,.box,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 .full{grid-column:1/-1}
 label{display:block;font-size:.88rem;color:var(--mute);margin-bottom:4px}
-input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 10px;min-height:44px}
-input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-button{font:inherit;font-weight:600;min-height:48px;border:0;border-radius:6px;background:var(--acc);color:var(--acc-ink);padding:0 20px;cursor:pointer;width:100%}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-weight:600;min-height:44px;border:0;border-radius:6px;background:var(--acc);color:var(--acc-ink);padding:0 18px;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+form button[type=submit]{width:100%;min-height:48px}
 .err{color:var(--stamp);font-size:.9rem;min-height:1.2em;margin:8px 0 0}
 .receipt{margin-top:20px;border-style:dashed;border-width:2px}
-.receipt[hidden]{display:none}
 .receipt h2{margin:0 0 12px;font-size:1.05rem}
 .row{display:flex;align-items:baseline;gap:8px;padding:4px 0}
 .row .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
@@ -41,15 +44,55 @@ details{border-bottom:1px solid var(--line);padding:10px 0}
 summary{cursor:pointer;font-weight:600}
 details p{margin:8px 0 0;color:var(--mute)}
 .ok{color:var(--acc);font-weight:600}
-.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:6px;background:var(--acc);color:var(--acc-ink);font-weight:600;text-decoration:none}
 footer{margin-top:32px;color:var(--mute);font-size:.85rem}
-@media(max-width:420px){.grid{grid-template-columns:1fr}}
+/* шапка */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:680px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.01em;margin-right:auto}
+.brand i{font-style:normal;color:var(--stamp)}
+nav{display:flex;gap:4px}
+nav button{background:none;color:var(--mute);min-height:40px;padding:0 12px}
+nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px var(--stamp);border-radius:0}
+.who{font-size:.9rem;color:var(--mute)}
+/* печать и шкала */
+.stamp{display:inline-block;border:3px solid var(--stamp);color:var(--stamp);font-weight:800;padding:2px 10px;border-radius:6px;transform:rotate(-4deg);font-size:.95rem}
+.split{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:14px 0 8px;border:1px solid var(--line)}
+.split div{min-width:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+/* брокеры */
+.broker{margin-bottom:14px}
+.broker h3{margin:0 0 2px;font-size:1.05rem}
+.stars{color:var(--c4);letter-spacing:2px;white-space:nowrap}
+.rev{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}
+.rev p{margin:4px 0}
+.meta{font-size:.85rem;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:20px;width:min(380px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1}
+dialog form{border:0;padding:0}
+@media(max-width:480px){.grid{grid-template-columns:1fr}h1{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<header><div class="bar">
+  <div class="brand">Раз<i>таможка</i></div>
+  <nav aria-label="Разделы">
+    <button data-view="home" aria-current="page">Расчёт</button>
+    <button data-view="brokers">Брокеры</button>
+    <button data-view="history">Мои расчёты</button>
+  </nav>
+  <span class="who" id="who"></span>
+  <button class="ghost" id="authBtn">Войти</button>
+</div></header>
+
 <main>
-<h1>Калькулятор растаможки авто в Казахстане</h1>
-<p class="lead">Узнайте, сколько заплатите за ввоз легкового авто из-за границы: пошлина, НДС, утильсбор, акциз и регистрация. Ставки на 2026 год.</p>
+<!-- ============ ГЛАВНАЯ + КАЛЬКУЛЯТОР ============ -->
+<section id="v-home">
+<h1>Сколько стоит растаможка авто в Казахстане</h1>
+<p class="lead">Пошлина, НДС, утильсбор, акциз и регистрация в одной квитанции. Ставки на 2026 год. Войдите, чтобы сохранять расчёты и оставлять отзывы о брокерах.</p>
 
 <form id="calc" novalidate>
   <div class="grid">
@@ -69,12 +112,26 @@ footer{margin-top:32px;color:var(--mute);font-size:.85rem}
 </form>
 
 <section class="receipt" id="out" hidden aria-live="polite">
-  <h2>Квитанция расчёта</h2>
+  <h2>Квитанция расчёта <span class="stamp">ПРЕДВАРИТЕЛЬНО</span></h2>
   <div id="rows"></div>
+  <div class="split" id="split" role="img" aria-label="Структура платежей"></div>
+  <div class="legend" id="legend"></div>
   <div class="note" id="notes"></div>
+  <button class="ghost" id="saveBtn" type="button" style="margin-top:12px;width:100%">Сохранить расчёт</button>
+  <p class="err" id="serr" role="status"></p>
 
-  <p style="font-weight:600;margin:16px 0 8px">Нужен точный расчёт от брокера?</p>
-  <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Получить расчёт в WhatsApp</a>
+  <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="margin-top:16px;padding:0;border:0;background:none">
+    <input type="hidden" name="form-name" value="lead">
+    <input type="hidden" name="calc" id="calcField">
+    <p style="display:none"><label>Не заполняйте: <input name="bot-field"></label></p>
+    <p style="font-weight:600;margin-bottom:8px">Нужен точный расчёт от брокера?</p>
+    <div class="grid">
+      <div><label for="nm">Имя</label><input id="nm" name="name" required autocomplete="name"></div>
+      <div><label for="ph">Телефон или WhatsApp</label><input id="ph" name="phone" type="tel" required autocomplete="tel"></div>
+    </div>
+    <p class="err" id="lerr" role="alert"></p>
+    <button type="submit">Получить точный расчёт</button>
+  </form>
 </section>
 
 <h2>Из чего складывается растаможка</h2>
@@ -90,43 +147,141 @@ footer{margin-top:32px;color:var(--mute);font-size:.85rem}
 <details><summary>Как считается возраст авто?</summary><p>Таможня считает от даты выпуска до даты подачи декларации. Калькулятор берёт разницу лет, поэтому у границы возрастных групп результат может отличаться.</p></details>
 <details><summary>Что с электромобилями и гибридами?</summary><p>Электромобили не платят пошлину и утильсбор. Обычные гибриды считаются как авто с ДВС. Для гибридов с последовательной схемой (EREV) условия лучше уточнить у брокера.</p></details>
 <details><summary>Почему итог может отличаться от таможни?</summary><p>Таможня может пересчитать стоимость по своему каталогу цен, а ставки и сборы меняются. Расчёт предварительный.</p></details>
+</section>
+
+<!-- ============ БРОКЕРЫ ============ -->
+<section id="v-brokers" hidden>
+  <h1>Брокеры и отзывы</h1>
+  <p class="lead">Расскажите, как брокер растаможил вашу машину: сроки, итоговая сумма, совпала ли она с расчётом. Писать отзывы могут только вошедшие пользователи.</p>
+  <div id="brokerList"></div>
+  <h2>Добавить брокера</h2>
+  <form id="addBroker" class="card">
+    <div class="grid">
+      <div><label for="bn">Название</label><input id="bn" maxlength="60" required></div>
+      <div><label for="bc">Город</label><input id="bc" maxlength="40" required></div>
+    </div>
+    <p class="err" id="berr" role="alert"></p>
+    <button type="submit">Добавить брокера</button>
+  </form>
+  <div class="note">Отзывы хранятся в вашем браузере (демо-режим). Чтобы все посетители видели одни и те же отзывы, нужна общая база, см. примечание в конце файла.</div>
+</section>
+
+<!-- ============ ИСТОРИЯ ============ -->
+<section id="v-history" hidden>
+  <h1>Мои расчёты</h1>
+  <p class="lead">Сохранённые расчёты, чтобы сравнивать авто между собой.</p>
+  <div id="histList"></div>
+</section>
 
 <footer>
-  <p>Расчёт ориентировочный и не является официальным решением таможни. Ставки действуют на 2026 год и могут измениться. Перед покупкой авто уточните сумму у лицензированного брокера.</p>
+  <p>Расчёт ориентировочный и не является официальным решением таможни. Ставки действуют на 2026 год и могут измениться. Перед покупкой авто уточните сумму у лицензированного брокера. Отзывы пользователей отражают их личное мнение.</p>
 </footer>
 </main>
 
+<dialog id="authDlg">
+  <div class="tabs"><button class="ghost" data-t="login" type="button">Вход</button><button class="ghost" data-t="reg" type="button">Регистрация</button></div>
+  <form id="authForm" novalidate>
+    <div id="nameBox" hidden><label for="an">Имя</label><input id="an" maxlength="40" autocomplete="name"></div>
+    <label for="ae" style="margin-top:10px">Эл. почта</label><input id="ae" type="email" autocomplete="email">
+    <label for="ap" style="margin-top:10px">Пароль (минимум 6 символов)</label><input id="ap" type="password" autocomplete="current-password">
+    <p class="err" id="aerr" role="alert"></p>
+    <button type="submit" id="aSubmit">Войти</button>
+    <button type="button" class="ghost" id="aClose" style="width:100%;margin-top:8px">Закрыть</button>
+  </form>
+</dialog>
+
 <script>
 /* ===== Ставки: меняйте только здесь ===== */
-/* Номер WhatsApp для заявок: страна+номер без плюса и пробелов, например 77011234567 */
-const WA_PHONE = '77071417768';
 const CFG = {
-  mrp: 4325,
-  vat: 0.16,
-  duty: 0.15,
-  dutyOldMinEur: 0.6,        // авто старше 7 лет, евро за см³
-  dutyMidOldEur: 0.5,        // 1500-3000 см³, старше 7 лет
-  dutyMidOldMin: 0.15, dutyMidOldMax: 0.18,
-  feeMrp: 6,
-  utilMrp: 50,
+  mrp: 4325, vat: 0.16, duty: 0.15,
+  dutyOldMinEur: 0.6, dutyMidOldEur: 0.5, dutyMidOldMin: 0.15, dutyMidOldMax: 0.18,
+  feeMrp: 6, utilMrp: 50,
   utilCoef: [[1000, 1.5], [2000, 3.5], [3000, 5], [Infinity, 11.5]],
-  excisePerCc: 100,          // авто больше 3000 см³, за каждый см³ (проверьте базу)
+  excisePerCc: 100,
   luxMrp: 18000, luxPct: 0.10,
-  regOver3Mrp: 500,          // первичная регистрация авто старше 3 лет
+  regOver3Mrp: 500,
   /* Курсы по умолчанию. ОБНОВИТЕ перед запуском по данным Нацбанка */
-  fx: { USD: 520, EUR: 600, KRW: 0.38, CNY: 72, AED: 142, KZT: 1 }
+  fx: { USD: 448, EUR: 502, KRW: 0.38, CNY: 67, AED: 122, KZT: 1 }
 };
 
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₸';
 
+/* ---------- безопасное хранилище ---------- */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(_) { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(_) { return false; } }
+};
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+/* ---------- вкладки ---------- */
+function show(v){
+  ['home','brokers','history'].forEach(n => $('v-' + n).hidden = n !== v);
+  document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === v) || (b.removeAttribute('aria-current')));
+  document.querySelectorAll('nav button').forEach(b => { if (b.dataset.view === v) b.setAttribute('aria-current','page'); });
+  if (v === 'brokers') renderBrokers();
+  if (v === 'history') renderHistory();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+
+/* ---------- аккаунты (демо: данные хранятся в браузере) ---------- */
+let user = store.get('rt_sess', null);
+async function hash(pw, salt){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + pw));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function paintAuth(){
+  $('who').textContent = user ? user.name : '';
+  $('authBtn').textContent = user ? 'Выйти' : 'Войти';
+}
+let mode = 'login';
+function setMode(m){
+  mode = m;
+  $('nameBox').hidden = m !== 'reg';
+  $('aSubmit').textContent = m === 'reg' ? 'Создать аккаунт' : 'Войти';
+  $('ap').autocomplete = m === 'reg' ? 'new-password' : 'current-password';
+  document.querySelectorAll('.tabs button').forEach(b => b.style.borderColor = b.dataset.t === m ? 'var(--stamp)' : '');
+  $('aerr').textContent = '';
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.t)));
+function openAuth(m){ setMode(m || 'login'); $('authDlg').showModal(); }
+$('aClose').addEventListener('click', () => $('authDlg').close());
+$('authBtn').addEventListener('click', () => {
+  if (user){ user = null; store.set('rt_sess', null); paintAuth(); renderBrokers(); renderHistory(); }
+  else openAuth('login');
+});
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('ae').value.trim().toLowerCase(), pw = $('ap').value, name = $('an').value.trim();
+  let msg = '';
+  if (!/^\S+@\S+\.\S+$/.test(email)) msg = 'Введите корректную почту.';
+  else if (pw.length < 6) msg = 'Пароль должен быть не короче 6 символов.';
+  else if (mode === 'reg' && !name) msg = 'Введите имя.';
+  if (msg){ $('aerr').textContent = msg; return; }
+  const users = store.get('rt_users', {});
+  const salt = String(users[email]?.salt || crypto.getRandomValues(new Uint32Array(2)).join('-'));
+  const h = await hash(pw, salt);
+  if (mode === 'reg'){
+    if (users[email]){ $('aerr').textContent = 'Эта почта уже зарегистрирована. Войдите.'; return; }
+    users[email] = { name, salt, h };
+    if (!store.set('rt_users', users)){ $('aerr').textContent = 'Браузер не даёт сохранить данные. Отключите приватный режим.'; return; }
+  } else if (!users[email] || users[email].h !== h){
+    $('aerr').textContent = 'Неверная почта или пароль.'; return;
+  }
+  user = { email, name: users[email].name };
+  store.set('rt_sess', user);
+  $('authDlg').close(); $('authForm').reset(); paintAuth(); renderBrokers(); renderHistory();
+});
+
+/* ---------- калькулятор ---------- */
 function setFx(){ $('fx').value = CFG.fx[$('cur').value]; }
 $('eur').value = CFG.fx.EUR; setFx();
 $('cur').addEventListener('change', setFx);
 $('fuel').addEventListener('change', () => { $('cc').disabled = $('fuel').value === 'ev'; });
 
 function calc(i){
-  const value = (i.price + i.ship) * i.fx;               // таможенная стоимость, ₸
+  const value = (i.price + i.ship) * i.fx;
   const age = i.nowYear - i.year;
   let duty = value * CFG.duty;
   if (age > 7){
@@ -150,6 +305,7 @@ function calc(i){
   return { value, age, duty, vat, fee, util, excise, lux, reg, total };
 }
 
+let last = null;
 $('calc').addEventListener('submit', e => {
   e.preventDefault();
   const nowYear = new Date().getFullYear();
@@ -180,14 +336,120 @@ $('calc').addEventListener('submit', e => {
   h += `<p class="sub" style="margin-top:10px">Авто «под ключ»: <b>${fmt(r.value + r.total)}</b> (стоимость и все платежи)</p>`;
   $('rows').innerHTML = h;
 
+  /* шкала: куда уходят платежи */
+  const parts = [['Пошлина', r.duty, 'c1'], ['НДС', r.vat, 'c2'], ['Утильсбор', r.util, 'c3'], ['Акцизы', r.excise + r.lux, 'c4'], ['Сборы и регистрация', r.fee + (r.reg || 0), 'c5']].filter(p => p[1] > 0);
+  $('split').innerHTML = parts.map(p => `<div style="width:${p[1] / r.total * 100}%;background:var(--${p[2]})"></div>`).join('');
+  $('legend').innerHTML = parts.map(p => `<span><i style="background:var(--${p[2]})"></i>${p[0]} ${Math.round(p[1] / r.total * 100)}%</span>`).join('');
+
   let n = `Возраст авто: ${r.age} л. Расчёт предварительный.`;
   if (r.reg === null) n += ' Регистрация авто до 3 лет не включена в итог.';
   $('notes').textContent = n;
-  const txt = `Здравствуйте! Хочу точный расчёт растаможки. Цена ${i.price} ${$('cur').value}, доставка ${i.ship}, ${i.fuel}, ${i.cc} см3, ${i.year} г. Предварительно: ${fmt(r.total)}`;
-  $('wa').href = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(txt);
+  const label = `${i.year}, ${i.fuel === 'ev' ? 'электро' : i.cc + ' см³'}, ${i.price} ${$('cur').value}`;
+  last = { label, total: r.total, key: r.value + r.total, ts: Date.now() };
+  $('serr').textContent = '';
+  $('calcField').value = `Цена ${i.price} ${$('cur').value}, доставка ${i.ship}, ${i.fuel}, ${i.cc} см3, ${i.year} г. Итого платежей: ${fmt(r.total)}`;
   $('out').hidden = false;
   $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
+
+$('saveBtn').addEventListener('click', () => {
+  if (!user){ openAuth('login'); $('aerr').textContent = 'Войдите, чтобы сохранять расчёты.'; return; }
+  const k = 'rt_hist_' + user.email, list = store.get(k, []);
+  list.unshift(last);
+  store.set(k, list.slice(0, 30));
+  $('serr').style.color = 'var(--acc)';
+  $('serr').textContent = 'Сохранено во вкладке «Мои расчёты».';
+});
+
+function renderHistory(){
+  const box = $('histList'); box.replaceChildren();
+  if (!user){
+    box.append(el('p', null, 'Войдите, чтобы видеть сохранённые расчёты.'));
+    const b = el('button', null, 'Войти'); b.onclick = () => openAuth('login'); box.append(b); return;
+  }
+  const list = store.get('rt_hist_' + user.email, []);
+  if (!list.length){ box.append(el('p', null, 'Пока пусто. Сделайте расчёт и нажмите «Сохранить расчёт».')); return; }
+  const best = Math.min(...list.map(x => x.key));
+  list.forEach((x, idx) => {
+    const c = el('div', 'card broker');
+    c.append(el('h3', null, x.label));
+    c.append(el('div', 'meta', new Date(x.ts).toLocaleDateString('ru-RU')));
+    c.append(el('p', null, `Платежи: ${fmt(x.total)}. Под ключ: ${fmt(x.key)}` + (x.key === best && list.length > 1 ? ' (дешевле всех)' : '')));
+    const d = el('button', 'ghost', 'Удалить'); d.onclick = () => { list.splice(idx, 1); store.set('rt_hist_' + user.email, list); renderHistory(); };
+    c.append(d); box.append(c);
+  });
+}
+
+/* ---------- брокеры и отзывы ---------- */
+const seed = [
+  { id: 'b1', name: 'Пример: брокер (Алматы)', city: 'Алматы', reviews: [] },
+  { id: 'b2', name: 'Пример: брокер (Астана)', city: 'Астана', reviews: [] }
+];
+const getBrokers = () => store.get('rt_brokers', seed);
+const saveBrokers = b => store.set('rt_brokers', b);
+const starStr = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+
+function renderBrokers(){
+  const box = $('brokerList'); box.replaceChildren();
+  const brokers = getBrokers();
+  brokers.forEach(b => {
+    const c = el('div', 'card broker');
+    c.append(el('h3', null, b.name));
+    const avg = b.reviews.length ? b.reviews.reduce((s, r) => s + r.stars, 0) / b.reviews.length : 0;
+    const head = el('div', 'meta', b.city + ' · ');
+    const st = el('span', 'stars', avg ? starStr(Math.round(avg)) : '☆☆☆☆☆');
+    head.append(st, ' ' + (b.reviews.length ? avg.toFixed(1) + ' (' + b.reviews.length + ')' : 'отзывов пока нет'));
+    c.append(head);
+    b.reviews.forEach(r => {
+      const rv = el('div', 'rev');
+      const top = el('div', 'meta', r.u + ' · ' + r.car + ' · ' + new Date(r.ts).toLocaleDateString('ru-RU') + ' ');
+      top.append(el('span', 'stars', starStr(r.stars)));
+      rv.append(top, el('p', null, r.text));
+      c.append(rv);
+    });
+    if (user){
+      const f = document.createElement('form'); f.style.cssText = 'margin-top:12px;padding:12px';
+      f.innerHTML = '<div class="grid"><div><label>Оценка</label><select name="s"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div><label>Какая машина</label><input name="car" maxlength="40" placeholder="Toyota Camry 2020"></div><div class="full"><label>Ваш отзыв</label><textarea name="t" maxlength="600" placeholder="Сроки, итоговая сумма, совпала ли с расчётом"></textarea></div></div><p class="err"></p><button type="submit">Оставить отзыв</button>';
+      f.addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(f), t = fd.get('t').trim(), car = fd.get('car').trim();
+        if (t.length < 10 || !car){ f.querySelector('.err').textContent = 'Укажите машину и напишите отзыв хотя бы в 10 символов.'; return; }
+        const all = getBrokers(), tgt = all.find(x => x.id === b.id);
+        tgt.reviews.unshift({ u: user.name, stars: +fd.get('s'), car, text: t, ts: Date.now() });
+        saveBrokers(all); renderBrokers();
+      });
+      c.append(f);
+    } else {
+      const lb = el('button', 'ghost', 'Войдите, чтобы оставить отзыв'); lb.style.marginTop = '10px'; lb.onclick = () => openAuth('login'); c.append(lb);
+    }
+    box.append(c);
+  });
+}
+$('addBroker').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!user){ openAuth('login'); return; }
+  const n = $('bn').value.trim(), c = $('bc').value.trim();
+  if (!n || !c){ $('berr').textContent = 'Заполните название и город.'; return; }
+  const all = getBrokers(); all.push({ id: 'b' + Date.now(), name: n, city: c, reviews: [] });
+  saveBrokers(all); $('addBroker').reset(); $('berr').textContent = ''; renderBrokers();
+});
+
+/* ---------- лиды (Netlify Forms) ---------- */
+$('lead').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!$('nm').value.trim() || !$('ph').value.trim()) { $('lerr').textContent = 'Укажите имя и телефон.'; return; }
+  $('lerr').textContent = '';
+  const body = new URLSearchParams(new FormData($('lead'))).toString();
+  try {
+    const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    if (!res.ok) throw new Error();
+    $('lead').innerHTML = '<p class="ok">Заявка отправлена. Мы свяжемся с вами.</p>';
+  } catch (_) {
+    $('lerr').textContent = 'Не удалось отправить. Попробуйте ещё раз позже.';
+  }
+});
+
+paintAuth();
 
 </script>
 </body>
