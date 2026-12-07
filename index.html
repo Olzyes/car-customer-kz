@@ -2,188 +2,1254 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Калькулятор растаможки авто в Казахстане 2026: пошлина, НДС, утильсбор</title>
 <meta name="description" content="Рассчитайте растаможку авто в Казахстане в 2026 году: пошлина, НДС 16%, утильсбор, акциз и регистрация. Отзывы о брокерах и история расчётов.">
 <meta property="og:title" content="Калькулятор растаможки авто в Казахстане 2026">
 <meta property="og:description" content="Пошлина, НДС, утильсбор, акциз и регистрация в одной квитанции. Отзывы о брокерах.">
 <meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='10,4 54,4 60,10 60,54 54,60 10,60 4,54 4,10' fill='%230A0A0A' stroke='%232B2B2B' stroke-width='2'/%3E%3Cpolygon points='18,14 44,14 50,22 44,34 26,34 26,50 18,50' fill='%23FFFFFF'/%3E%3Cpolygon points='26,20 40,20 42,24 40,28 26,28' fill='%230A0A0A'/%3E%3Cline x1='8' y1='42' x2='56' y2='22' stroke='%23E61919' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='25' r='3.5' fill='%23E61919'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f4;--card:#fff;--ink:#0f1b2d;--mute:#5a6678;--line:#d5dbe3;--acc:#1456d9;--acc-ink:#fff;--stamp:#c8372d;--note:#fff6dc;--note-ink:#5e4600;--c1:#1456d9;--c2:#0f1b2d;--c3:#c8372d;--c4:#e0a100;--c5:#2e9e6b}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1118;--card:#151b25;--ink:#e8edf5;--mute:#93a0b4;--line:#2a3342;--acc:#6b9bff;--acc-ink:#0a1530;--stamp:#ff7a6e;--note:#2a2410;--note-ink:#f0d48a;--c1:#6b9bff;--c2:#e8edf5;--c3:#ff7a6e;--c4:#f0c040;--c5:#5fd3a0}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:680px;margin:0 auto;padding:12px 16px 48px}
-h1{font-size:2rem;line-height:1.15;margin:20px 0 10px;letter-spacing:-.02em}
-h2{font-size:1.2rem;margin:32px 0 10px}
-p{margin:0 0 12px}
-[hidden]{display:none!important}
-.lead{color:var(--mute);margin-bottom:20px}
-form,.receipt,.box,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.full{grid-column:1/-1}
-label{display:block;font-size:.88rem;color:var(--mute);margin-bottom:4px}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:44px}
-textarea{min-height:90px;resize:vertical}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-button{font:inherit;font-weight:600;min-height:44px;border:0;border-radius:6px;background:var(--acc);color:var(--acc-ink);padding:0 18px;cursor:pointer}
-button.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
-form button[type=submit]{width:100%;min-height:48px}
-.err{color:var(--stamp);font-size:.9rem;min-height:1.2em;margin:8px 0 0}
-.receipt{margin-top:20px;border-style:dashed;border-width:2px}
-.receipt h2{margin:0 0 12px;font-size:1.05rem}
-.row{display:flex;align-items:baseline;gap:8px;padding:4px 0}
-.row .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
-.row b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-.row span:first-child{max-width:62%}
-.total{border-top:2px solid var(--ink);margin-top:8px;padding-top:10px;font-size:1.15rem}
-.total b{color:var(--stamp);font-size:1.3rem}
-.sub{color:var(--mute);font-size:.92rem}
-.note{background:var(--note);color:var(--note-ink);border-radius:8px;padding:10px 12px;font-size:.9rem;margin-top:12px}
-details{border-bottom:1px solid var(--line);padding:10px 0}
-summary{cursor:pointer;font-weight:600}
-details p{margin:8px 0 0;color:var(--mute)}
-.ok{color:var(--acc);font-weight:600}
-footer{margin-top:32px;color:var(--mute);font-size:.85rem}
-/* шапка */
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{max-width:680px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:-.01em;margin-right:auto}
-.brand i{font-style:normal;color:var(--stamp)}
-nav{display:flex;gap:4px}
-nav button{background:none;color:var(--mute);min-height:40px;padding:0 12px}
-nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px var(--stamp);border-radius:0}
-.who{font-size:.9rem;color:var(--mute)}
-/* печать и шкала */
-.stamp{display:inline-block;border:3px solid var(--stamp);color:var(--stamp);font-weight:800;padding:2px 10px;border-radius:6px;transform:rotate(-4deg);font-size:.95rem}
-.split{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:14px 0 8px;border:1px solid var(--line)}
-.split div{min-width:2px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--mute)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
-/* брокеры */
-.broker{margin-bottom:14px}
-.broker h3{margin:0 0 2px;font-size:1.05rem}
-.stars{color:var(--c4);letter-spacing:2px;white-space:nowrap}
-.rev{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}
-.rev p{margin:4px 0}
-.meta{font-size:.85rem;color:var(--mute)}
-dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:20px;width:min(380px,92vw)}
-dialog::backdrop{background:rgba(0,0,0,.5)}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{flex:1}
-dialog form{border:0;padding:0}
-@media(max-width:480px){.grid{grid-template-columns:1fr}h1{font-size:1.6rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ===== Палитра и дизайн-токены в стиле Raztamozhka Pitch Deck ===== */
+:root {
+  --bg: #0A0A0A;
+  --card: #151515;
+  --field: #1E1E1E;
+  --line: #2B2B2B;
+  --field-line: #2A2A2A;
+  --acc: #E61919;
+  --acc-hover: #ff2626;
+  --acc-soft: rgba(230, 25, 25, 0.14);
+  --ink: #FFFFFF;
+  --text: #E5E5E5;
+  --subtext: #C8C8C8;
+  --mute: #9A9A9A;
+  --ok: #22C55E;
+  --star: #F59E0B;
+  /* Цвета шкалы платежей как в диаграммах презентации */
+  --c1: #E61919; /* Пошлина */
+  --c2: #FFFFFF; /* НДС */
+  --c3: #94A3B8; /* Утильсбор */
+  --c4: #CBD5E1; /* Акцизы */
+  --c5: #555555; /* Сборы и регистрация */
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 80% 420px at 50% -40px, rgba(230, 25, 25, 0.06), transparent 70%);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font: 15px/1.55 "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ===== Типографика ===== */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acc);
+  margin-bottom: 8px;
+}
+
+.kicker::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--acc);
+  border-radius: 2px;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 34px 0 14px;
+}
+
+h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+p {
+  margin: 0 0 12px;
+  color: var(--subtext);
+}
+
+.lead {
+  color: var(--mute);
+  font-size: 1rem;
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+/* ===== Шапка и навигация ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ===== Футуристичный логотип РАЗТАМОЖКА ===== */
+.brand-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-right: auto;
+  padding: 5px 10px 5px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.brand-logo:hover {
+  background: #121212;
+  border-color: #262626;
+}
+
+.brand-logo:active {
+  transform: translateY(1px);
+}
+
+.logo-emblem {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: block;
+  overflow: visible;
+}
+
+.logo-scan-beam {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-scan-dot {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.brand-logo:hover .logo-scan-beam {
+  transform: translate(4px, -7px);
+}
+
+.brand-logo:hover .logo-scan-dot {
+  transform: translate(4px, -7px);
+}
+
+.logo-wordmark {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2px 8px;
+}
+
+.logo-hud-tl,
+.logo-hud-br {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.logo-hud-tl {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid #4A4A4A;
+  border-left: 1.5px solid #4A4A4A;
+}
+
+.logo-hud-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1.5px solid var(--acc);
+  border-right: 1.5px solid var(--acc);
+}
+
+.brand-logo:hover .logo-hud-tl {
+  border-color: var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+.brand-logo:hover .logo-hud-br {
+  transform: translate(1px, 1px);
+}
+
+.logo-text-row {
+  display: flex;
+  align-items: baseline;
+  font-family: "Chakra Petch", "Manrope", sans-serif;
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.logo-raz {
+  color: var(--ink);
+}
+
+.logo-tamozhka {
+  color: var(--acc);
+  text-shadow: 0 0 18px rgba(230, 25, 25, 0.35);
+}
+
+.logo-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--mute);
+  text-transform: uppercase;
+}
+
+.logo-sub-row i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+nav button {
+  background: transparent;
+  color: var(--mute);
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+nav button:hover {
+  color: var(--ink);
+}
+
+nav button[aria-current="page"] {
+  background: var(--acc);
+  color: var(--ink);
+}
+
+.who {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--subtext);
+}
+
+/* ===== Карточки и формы ===== */
+.card, .box, form, .receipt {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+  margin-bottom: 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: 44px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px rgba(230, 25, 25, 0.22);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--acc);
+  color: var(--ink);
+  padding: 0 18px;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.12s ease, border-color 0.16s ease;
+}
+
+button:hover {
+  background: var(--acc-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.ghost {
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+button.ghost:hover {
+  background: #262626;
+  border-color: #444444;
+}
+
+form button[type="submit"] {
+  width: 100%;
+  min-height: 48px;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+}
+
+.err {
+  color: #FF5555;
+  font-size: 0.88rem;
+  min-height: 1.25em;
+  margin: 10px 0 4px;
+}
+
+.ok {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+/* ===== Виджеты автомобилей (SVG-силуэты) ===== */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 12px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.car-widget {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  min-height: auto;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.car-widget:hover {
+  background: #1A1A1A;
+  border-color: #454545;
+  transform: translateY(-2px);
+}
+
+.car-widget.active {
+  border-color: var(--acc);
+  background: linear-gradient(180deg, rgba(230, 25, 25, 0.1) 0%, #151515 100%);
+  box-shadow: 0 0 0 1px var(--acc), 0 8px 24px rgba(230, 25, 25, 0.14);
+}
+
+.car-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.car-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.car-widget.active .car-tag {
+  color: var(--ink);
+  background: var(--acc);
+  border-color: var(--acc);
+}
+
+.car-svg-wrap {
+  width: 100%;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 10px;
+}
+
+.car-svg {
+  width: 100%;
+  max-width: 170px;
+  height: 50px;
+  display: block;
+}
+
+.car-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.car-meta {
+  font-size: 0.8rem;
+  color: var(--mute);
+  line-height: 1.35;
+}
+
+.car-price {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Сетка калькулятора + квитанции ===== */
+.calc-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+/* ===== Квитанция ===== */
+.receipt {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--acc);
+  position: relative;
+}
+
+.receipt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.receipt h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.stamp {
+  display: inline-block;
+  border: 2px solid var(--acc);
+  color: var(--acc);
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 6px;
+  transform: rotate(-2deg);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.95rem;
+}
+
+.row span:first-child {
+  color: var(--subtext);
+  max-width: 64%;
+}
+
+.row .dots {
+  flex: 1;
+  border-bottom: 1px dotted #353535;
+  transform: translateY(-4px);
+}
+
+.row b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.total {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 12px;
+  font-size: 1.1rem;
+}
+
+.total span:first-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.total b {
+  color: var(--acc);
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.turnkey {
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.turnkey span {
+  font-size: 0.88rem;
+  color: var(--mute);
+}
+
+.turnkey b {
+  font-size: 1.18rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.split {
+  display: flex;
+  height: 16px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 16px 0 10px;
+  background: var(--field);
+  border: 1px solid var(--field-line);
+}
+
+.split div {
+  min-width: 3px;
+  transition: width 0.3s ease;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.8rem;
+  color: var(--mute);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.note {
+  background: var(--field);
+  border-left: 3px solid var(--acc);
+  color: var(--subtext);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  margin-top: 14px;
+}
+
+/* ===== Инфо-блок и FAQ ===== */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.info-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.info-item b {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+  font-size: 0.98rem;
+}
+
+.info-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--mute);
+}
+
+.faq-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 4px 18px;
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+details:last-child {
+  border-bottom: 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  color: var(--acc);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+details p {
+  margin: 10px 0 0;
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+/* ===== Брокеры и направления ===== */
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.route-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  min-height: auto;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+}
+
+.route-card:hover {
+  border-color: #444;
+  background: #1A1A1A;
+  transform: translateY(-2px);
+}
+
+.route-card.active {
+  border-color: var(--acc);
+  background: linear-gradient(180deg, rgba(230, 25, 25, 0.12) 0%, #151515 100%);
+}
+
+.route-days {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--acc);
+}
+
+.broker {
+  margin-bottom: 14px;
+}
+
+.broker-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--subtext);
+}
+
+.badge-mini svg {
+  width: 24px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.stars {
+  color: var(--star);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.rev {
+  border-top: 1px solid var(--line);
+  padding: 12px 0 0;
+  margin-top: 12px;
+}
+
+.rev p {
+  margin: 6px 0 0;
+  color: var(--text);
+}
+
+.meta {
+  font-size: 0.84rem;
+  color: var(--mute);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ===== История / Гараж расчётов ===== */
+.bench-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.garage-card {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.garage-svg {
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  padding: 12px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.best-pill {
+  display: inline-block;
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ADE80;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
+/* ===== Модальное окно авторизации ===== */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 22px;
+  width: min(400px, 92vw);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tabs button {
+  flex: 1;
+}
+
+dialog form {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+/* ===== Подвал ===== */
+footer {
+  margin-top: 42px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 0.84rem;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 820px) {
+  .car-grid, .bench-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .route-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid, .info-grid {
+    grid-template-columns: 1fr;
+  }
+  .garage-card {
+    grid-template-columns: 1fr;
+  }
+  .car-grid, .bench-grid, .route-grid {
+    grid-template-columns: 1fr;
+  }
+  .logo-text-row {
+    font-size: 1.02rem;
+    letter-spacing: 0.06em;
+  }
+  .logo-emblem {
+    width: 34px;
+    height: 34px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  nav button {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 0.84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
 </style>
 </head>
 <body>
-<header><div class="bar">
-  <div class="brand">Раз<i>таможка</i></div>
-  <nav aria-label="Разделы">
-    <button data-view="home" aria-current="page">Расчёт</button>
-    <button data-view="brokers">Брокеры</button>
-    <button data-view="history">Мои расчёты</button>
-  </nav>
-  <span class="who" id="who"></span>
-  <button class="ghost" id="authBtn">Войти</button>
-</div></header>
+
+<header>
+  <div class="bar">
+    <button type="button" class="brand-logo" id="logoBtn" aria-label="РАЗТАМОЖКА — на главную страницу расчёта">
+      <svg class="logo-emblem" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="laserGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="1.4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <!-- Кибер-плашка со скошенными углами -->
+        <polygon points="7,2 37,2 42,7 42,37 37,42 7,42 2,37 2,7" fill="#111111" stroke="#2B2B2B" stroke-width="1.25"/>
+        <!-- Микро-сетка сканера -->
+        <line x1="7" y1="11" x2="37" y2="11" stroke="#1E1E1E" stroke-width="0.75"/>
+        <line x1="7" y1="33" x2="37" y2="33" stroke="#1E1E1E" stroke-width="0.75"/>
+        <!-- Стелс-монограмма «Р» / аэродинамический профиль -->
+        <polygon points="12,9 29,9 34,15 30,23 19,23 19,35 12,35" fill="#FFFFFF"/>
+        <!-- Внутренний вырез воздухозаборника -->
+        <polygon points="19,13.5 26.5,13.5 28.5,16.2 26.5,18.8 19,18.8" fill="#111111"/>
+        <!-- Нижний аэродинамический сплиттер -->
+        <polygon points="22,26 32,26 29,30 22,30" fill="#FFFFFF" fill-opacity="0.88"/>
+        <!-- Красный лазерный луч таможенного сканера -->
+        <g class="logo-scan-beam" filter="url(#laserGlow)">
+          <line x1="5" y1="30" x2="39" y2="16" stroke="#E61919" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- Импульсная точка лазера -->
+        <g class="logo-scan-dot" filter="url(#laserGlow)">
+          <circle cx="34" cy="18" r="2.4" fill="#E61919"/>
+          <circle cx="34" cy="18" r="1" fill="#FFFFFF"/>
+        </g>
+      </svg>
+      <span class="logo-wordmark">
+        <span class="logo-hud-tl" aria-hidden="true"></span>
+        <span class="logo-hud-br" aria-hidden="true"></span>
+        <span class="logo-text-row"><span class="logo-raz">РАЗ</span><span class="logo-tamozhka">ТАМОЖКА</span></span>
+        <span class="logo-sub-row"><i></i>KZ // 2026</span>
+      </span>
+    </button>
+    <nav aria-label="Разделы">
+      <button data-view="home" aria-current="page">Расчёт</button>
+      <button data-view="brokers">Брокеры</button>
+      <button data-view="history">Мои расчёты</button>
+    </nav>
+    <span class="who" id="who"></span>
+    <button class="ghost" id="authBtn">Войти</button>
+  </div>
+</header>
 
 <main>
-<!-- ============ ГЛАВНАЯ + КАЛЬКУЛЯТОР ============ -->
-<section id="v-home">
-<h1>Сколько стоит растаможка авто в Казахстане</h1>
-<p class="lead">Пошлина, НДС, утильсбор, акциз и регистрация в одной квитанции. Ставки на 2026 год. Войдите, чтобы сохранять расчёты и оставлять отзывы о брокерах.</p>
+  <!-- ============ ВКЛАДКА 1: ГЛАВНАЯ + КАЛЬКУЛЯТОР ============ -->
+  <section id="v-home">
+    <div class="kicker">КАЛЬКУЛЯТОР 2026</div>
+    <h1>Сколько стоит растаможка авто в Казахстане</h1>
+    <p class="lead">Пошлина, НДС 16%, утильсбор, акциз и регистрация в одной квитанции. Выберите популярную модель или введите свои параметры.</p>
 
-<form id="calc" novalidate>
-  <div class="grid">
-    <div><label for="price">Цена авто</label><input id="price" type="number" inputmode="decimal" min="0" placeholder="15000"></div>
-    <div><label for="cur">Валюта</label>
-      <select id="cur"><option>USD</option><option>EUR</option><option>KRW</option><option>CNY</option><option>AED</option><option>KZT</option></select></div>
-    <div><label for="fx">Курс валюты к ₸</label><input id="fx" type="number" inputmode="decimal" step="any"></div>
-    <div><label for="eur">Курс евро к ₸</label><input id="eur" type="number" inputmode="decimal" step="any"></div>
-    <div class="full"><label for="ship">Доставка и страховка до границы (в той же валюте)</label><input id="ship" type="number" inputmode="decimal" min="0" placeholder="0"></div>
-    <div><label for="fuel">Двигатель</label>
-      <select id="fuel"><option value="petrol">Бензин</option><option value="diesel">Дизель</option><option value="hybrid">Гибрид</option><option value="ev">Электро</option></select></div>
-    <div><label for="cc">Объём, см³</label><input id="cc" type="number" inputmode="numeric" placeholder="1998"></div>
-    <div class="full"><label for="year">Год выпуска</label><input id="year" type="number" inputmode="numeric" placeholder="2021"></div>
-  </div>
-  <p class="err" id="err" role="alert"></p>
-  <button type="submit">Рассчитать растаможку</button>
-</form>
-
-<section class="receipt" id="out" hidden aria-live="polite">
-  <h2>Квитанция расчёта <span class="stamp">ПРЕДВАРИТЕЛЬНО</span></h2>
-  <div id="rows"></div>
-  <div class="split" id="split" role="img" aria-label="Структура платежей"></div>
-  <div class="legend" id="legend"></div>
-  <div class="note" id="notes"></div>
-  <button class="ghost" id="saveBtn" type="button" style="margin-top:12px;width:100%">Сохранить расчёт</button>
-  <p class="err" id="serr" role="status"></p>
-
-  <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="margin-top:16px;padding:0;border:0;background:none">
-    <input type="hidden" name="form-name" value="lead">
-    <input type="hidden" name="calc" id="calcField">
-    <p style="display:none"><label>Не заполняйте: <input name="bot-field"></label></p>
-    <p style="font-weight:600;margin-bottom:8px">Нужен точный расчёт от брокера?</p>
-    <div class="grid">
-      <div><label for="nm">Имя</label><input id="nm" name="name" required autocomplete="name"></div>
-      <div><label for="ph">Телефон или WhatsApp</label><input id="ph" name="phone" type="tel" required autocomplete="tel"></div>
+    <div class="section-head">
+      <h2>Быстрый выбор авто</h2>
+      <span class="meta">Кликните по модели для мгновенного расчёта</span>
     </div>
-    <p class="err" id="lerr" role="alert"></p>
-    <button type="submit">Получить точный расчёт</button>
-  </form>
-</section>
+    <div class="car-grid" id="presetGrid"></div>
 
-<h2>Из чего складывается растаможка</h2>
-<div class="box">
-  <p><b>Пошлина.</b> Для большинства авто 15% от таможенной стоимости. Для авто старше 7 лет действует минимум в евро за каждый см³.</p>
-  <p><b>НДС 16%.</b> Считается от стоимости с учётом пошлины.</p>
-  <p><b>Утильсбор.</b> 50 МРП, умноженные на коэффициент по объёму двигателя. Электромобили не платят.</p>
-  <p style="margin:0"><b>Акцизы и регистрация.</b> Акциз для двигателей больше 3000 см³ и для очень дорогих авто, затем сбор за первичную регистрацию.</p>
-</div>
+    <div class="calc-layout">
+      <form id="calc" novalidate>
+        <div class="grid">
+          <div>
+            <label for="price">Цена авто</label>
+            <input id="price" type="number" inputmode="decimal" min="0" placeholder="16500">
+          </div>
+          <div>
+            <label for="cur">Валюта</label>
+            <select id="cur">
+              <option>USD</option>
+              <option>EUR</option>
+              <option>KRW</option>
+              <option>CNY</option>
+              <option>AED</option>
+              <option>KZT</option>
+            </select>
+          </div>
+          <div>
+            <label for="fx">Курс валюты к ₸</label>
+            <input id="fx" type="number" inputmode="decimal" step="any">
+          </div>
+          <div>
+            <label for="eur">Курс евро к ₸</label>
+            <input id="eur" type="number" inputmode="decimal" step="any">
+          </div>
+          <div class="full">
+            <label for="ship">Доставка и страховка до границы (в той же валюте)</label>
+            <input id="ship" type="number" inputmode="decimal" min="0" placeholder="0">
+          </div>
+          <div>
+            <label for="fuel">Двигатель</label>
+            <select id="fuel">
+              <option value="petrol">Бензин</option>
+              <option value="diesel">Дизель</option>
+              <option value="hybrid">Гибрид</option>
+              <option value="ev">Электро</option>
+            </select>
+          </div>
+          <div>
+            <label for="cc">Объём, см³</label>
+            <input id="cc" type="number" inputmode="numeric" placeholder="1998">
+          </div>
+          <div class="full">
+            <label for="year">Год выпуска</label>
+            <input id="year" type="number" inputmode="numeric" placeholder="2021">
+          </div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button type="submit">Рассчитать растаможку</button>
+      </form>
 
-<h2>Частые вопросы</h2>
-<details><summary>Какой МРП в 2026 году?</summary><p>4 325 ₸. На него завязаны утильсбор, сбор за оформление и регистрация.</p></details>
-<details><summary>Как считается возраст авто?</summary><p>Таможня считает от даты выпуска до даты подачи декларации. Калькулятор берёт разницу лет, поэтому у границы возрастных групп результат может отличаться.</p></details>
-<details><summary>Что с электромобилями и гибридами?</summary><p>Электромобили не платят пошлину и утильсбор. Обычные гибриды считаются как авто с ДВС. Для гибридов с последовательной схемой (EREV) условия лучше уточнить у брокера.</p></details>
-<details><summary>Почему итог может отличаться от таможни?</summary><p>Таможня может пересчитать стоимость по своему каталогу цен, а ставки и сборы меняются. Расчёт предварительный.</p></details>
-</section>
+      <section class="receipt" id="out" hidden aria-live="polite">
+        <div class="receipt-head">
+          <h2>Квитанция расчёта</h2>
+          <span class="stamp">ПРЕДВАРИТЕЛЬНО</span>
+        </div>
+        <div id="rows"></div>
+        <div class="split" id="split" role="img" aria-label="Структура платежей"></div>
+        <div class="legend" id="legend"></div>
+        <div class="note" id="notes"></div>
+        <button class="ghost" id="saveBtn" type="button" style="margin-top:14px;width:100%">Сохранить расчёт в гараж</button>
+        <p class="err" id="serr" role="status"></p>
 
-<!-- ============ БРОКЕРЫ ============ -->
-<section id="v-brokers" hidden>
-  <h1>Брокеры и отзывы</h1>
-  <p class="lead">Расскажите, как брокер растаможил вашу машину: сроки, итоговая сумма, совпала ли она с расчётом. Писать отзывы могут только вошедшие пользователи.</p>
-  <div id="brokerList"></div>
-  <h2>Добавить брокера</h2>
-  <form id="addBroker" class="card">
-    <div class="grid">
-      <div><label for="bn">Название</label><input id="bn" maxlength="60" required></div>
-      <div><label for="bc">Город</label><input id="bc" maxlength="40" required></div>
+        <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="margin-top:18px;padding:16px;background:var(--field);border:1px solid var(--field-line)">
+          <input type="hidden" name="form-name" value="lead">
+          <input type="hidden" name="calc" id="calcField">
+          <p style="display:none"><label>Не заполняйте: <input name="bot-field"></label></p>
+          <p style="font-weight:700;color:var(--ink);margin-bottom:10px">Нужен точный расчёт от проверенного брокера?</p>
+          <div class="grid">
+            <div>
+              <label for="nm">Имя</label>
+              <input id="nm" name="name" required autocomplete="name" placeholder="Алибек">
+            </div>
+            <div>
+              <label for="ph">Телефон или WhatsApp</label>
+              <input id="ph" name="phone" type="tel" required autocomplete="tel" placeholder="+7 707 000 00 00">
+            </div>
+          </div>
+          <p class="err" id="lerr" role="alert"></p>
+          <button type="submit">Получить точный расчёт</button>
+        </form>
+      </section>
     </div>
-    <p class="err" id="berr" role="alert"></p>
-    <button type="submit">Добавить брокера</button>
-  </form>
-  
-</section>
 
-<!-- ============ ИСТОРИЯ ============ -->
-<section id="v-history" hidden>
-  <h1>Мои расчёты</h1>
-  <p class="lead">Сохранённые расчёты, чтобы сравнивать авто между собой.</p>
-  <div id="histList"></div>
-</section>
+    <h2>Из чего складывается растаможка</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <b>Пошлина 15%</b>
+        <p>Для большинства авто 15% от таможенной стоимости. Для авто старше 7 лет действует минимум в евро за каждый см³.</p>
+      </div>
+      <div class="info-item">
+        <b>НДС 16%</b>
+        <p>Рассчитывается от таможенной стоимости с учётом пошлины и акциза. Ставка на 2026 год.</p>
+      </div>
+      <div class="info-item">
+        <b>Утильсбор</b>
+        <p>50 МРП, умноженные на коэффициент по объёму двигателя. Электромобили от утильсбора освобождены.</p>
+      </div>
+      <div class="info-item">
+        <b>Акцизы и регистрация</b>
+        <p>Акциз для двигателей свыше 3000 см³ и люксовых авто, а также сбор за первичную регистрацию.</p>
+      </div>
+    </div>
 
-<footer>
-  <p>Расчёт ориентировочный и не является официальным решением таможни. Ставки действуют на 2026 год и могут измениться. Перед покупкой авто уточните сумму у лицензированного брокера. Отзывы пользователей отражают их личное мнение.</p>
-</footer>
+    <h2>Частые вопросы</h2>
+    <div class="faq-box">
+      <details>
+        <summary>Какой МРП в 2026 году?</summary>
+        <p>4 325 ₸. На него завязаны утильсбор, сбор за таможенное оформление и первичная регистрация.</p>
+      </details>
+      <details>
+        <summary>Как считается возраст авто?</summary>
+        <p>Таможня считает от даты выпуска до даты подачи декларации. Калькулятор берёт разницу лет, поэтому у границы возрастных групп результат может отличаться.</p>
+      </details>
+      <details>
+        <summary>Что с электромобилями и гибридами?</summary>
+        <p>Электромобили не платят пошлину и утильсбор. Обычные гибриды считаются как авто с ДВС. Для гибридов с последовательной схемой (EREV) условия лучше уточнить у брокера.</p>
+      </details>
+      <details>
+        <summary>Почему итог может отличаться от таможни?</summary>
+        <p>Таможня может пересчитать стоимость по своему каталогу цен, а ставки и сборы меняются. Расчёт предварительный.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ ВКЛАДКА 2: БРОКЕРЫ ============ -->
+  <section id="v-brokers" hidden>
+    <div class="kicker">ПРОВЕРЕННЫЕ БРОКЕРЫ</div>
+    <h1>Брокеры и отзывы</h1>
+    <p class="lead">Расскажите, как брокер растаможил вашу машину: сроки, итоговая сумма, совпала ли она с расчётом. Писать отзывы могут только вошедшие пользователи.</p>
+
+    <div class="section-head">
+      <h2>Направления и марки авто</h2>
+      <span class="meta" id="routeFilterLabel">Все направления</span>
+    </div>
+    <div class="route-grid" id="routeGrid"></div>
+
+    <div id="brokerList"></div>
+
+    <h2>Добавить брокера</h2>
+    <form id="addBroker" class="card">
+      <div class="grid">
+        <div>
+          <label for="bn">Название или имя</label>
+          <input id="bn" maxlength="60" required placeholder="Например, Айдар К.">
+        </div>
+        <div>
+          <label for="bc">Город</label>
+          <input id="bc" maxlength="40" required placeholder="Алматы">
+        </div>
+      </div>
+      <p class="err" id="berr" role="alert"></p>
+      <button type="submit">Добавить брокера</button>
+    </form>
+  </section>
+
+  <!-- ============ ВКЛАДКА 3: МОИ РАСЧЁТЫ / ГАРАЖ ============ -->
+  <section id="v-history" hidden>
+    <div class="kicker">МОЙ ГАРАЖ</div>
+    <h1>Мои расчёты</h1>
+    <p class="lead">Сравнивайте сохранённые варианты между собой или быстро откройте популярный эталон для сравнения.</p>
+
+    <div class="section-head">
+      <h2>Эталоны для сравнения</h2>
+      <span class="meta">Нажмите, чтобы рассчитать и сравнить</span>
+    </div>
+    <div class="bench-grid" id="benchGrid"></div>
+
+    <h2>Гараж расчётов</h2>
+    <div id="histList"></div>
+  </section>
+
+  <footer>
+    <p>Расчёт ориентировочный и не является официальным решением таможни. Ставки действуют на 2026 год и могут измениться. Перед покупкой авто уточните сумму у лицензированного брокера. Отзывы пользователей отражают их личное мнение.</p>
+  </footer>
 </main>
 
+<!-- Модальное окно Входа / Регистрации -->
 <dialog id="authDlg">
-  <div class="tabs"><button class="ghost" data-t="login" type="button">Вход</button><button class="ghost" data-t="reg" type="button">Регистрация</button></div>
+  <div class="tabs">
+    <button class="ghost" data-t="login" type="button">Вход</button>
+    <button class="ghost" data-t="reg" type="button">Регистрация</button>
+  </div>
   <form id="authForm" novalidate>
-    <div id="nameBox" hidden><label for="an">Имя</label><input id="an" maxlength="40" autocomplete="name"></div>
-    <label for="ae" style="margin-top:10px">Эл. почта</label><input id="ae" type="email" autocomplete="email">
-    <label for="ap" style="margin-top:10px">Пароль (минимум 6 символов)</label><input id="ap" type="password" autocomplete="current-password">
+    <div id="nameBox" hidden>
+      <label for="an">Имя</label>
+      <input id="an" maxlength="40" autocomplete="name" placeholder="Ваше имя">
+    </div>
+    <label for="ae" style="margin-top:10px">Эл. почта</label>
+    <input id="ae" type="email" autocomplete="email" placeholder="name@example.com">
+    <label for="ap" style="margin-top:10px">Пароль (минимум 6 символов)</label>
+    <input id="ap" type="password" autocomplete="current-password" placeholder="••••••">
     <p class="err" id="aerr" role="alert"></p>
     <button type="submit" id="aSubmit">Войти</button>
     <button type="button" class="ghost" id="aClose" style="width:100%;margin-top:8px">Закрыть</button>
@@ -191,14 +1257,21 @@ dialog form{border:0;padding:0}
 </dialog>
 
 <script>
-/* ===== Ставки: меняйте только здесь ===== */
+/* ===== Ставки 2026: меняйте только здесь ===== */
 const CFG = {
-  mrp: 4325, vat: 0.16, duty: 0.15,
-  dutyOldMinEur: 0.6, dutyMidOldEur: 0.5, dutyMidOldMin: 0.15, dutyMidOldMax: 0.18,
-  feeMrp: 6, utilMrp: 50,
+  mrp: 4325,
+  vat: 0.16,
+  duty: 0.15,
+  dutyOldMinEur: 0.6,
+  dutyMidOldEur: 0.5,
+  dutyMidOldMin: 0.15,
+  dutyMidOldMax: 0.18,
+  feeMrp: 6,
+  utilMrp: 50,
   utilCoef: [[1000, 1.5], [2000, 3.5], [3000, 5], [Infinity, 11.5]],
   excisePerCc: 100,
-  luxMrp: 18000, luxPct: 0.10,
+  luxMrp: 18000,
+  luxPct: 0.10,
   regOver3Mrp: 500,
   /* Курсы по умолчанию. ОБНОВИТЕ перед запуском по данным Нацбанка */
   fx: { USD: 448, EUR: 502, KRW: 0.38, CNY: 67, AED: 122, KZT: 1 }
@@ -207,85 +1280,270 @@ const CFG = {
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₸';
 
+/* ---------- векторные SVG-силуэты автомобилей ---------- */
+function carSvg(bodyType, mini = false) {
+  const cls = mini ? '' : 'class="car-svg"';
+  const shapes = {
+    /* Седан (Kia K5) */
+    sedan: `
+      <svg ${cls} viewBox="0 0 220 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="110" cy="64" rx="92" ry="4" fill="#000" fill-opacity="0.55"/>
+        <path d="M22 48 L26 36 C32 31 54 27 68 25 L94 14 C112 11 138 12 156 24 L188 30 C197 32 202 38 202 46 L200 52 L22 52 Z" fill="#2A2D34" stroke="#4B505C" stroke-width="1.5"/>
+        <path d="M74 26 L96 17 C112 15 133 16 149 25 Z" fill="#0A0A0A"/>
+        <path d="M36 37 L186 35" stroke="#8C93A3" stroke-width="1.2" stroke-opacity="0.7"/>
+        <rect x="190" y="36" width="12" height="3.5" rx="1.5" fill="#FFFFFF"/>
+        <rect x="22" y="38" width="12" height="3.5" rx="1.5" fill="#E61919"/>
+        <circle cx="60" cy="52" r="12" fill="#0E0E0E" stroke="#3A3D45" stroke-width="2"/>
+        <circle cx="60" cy="52" r="5" fill="#9A9A9A"/>
+        <circle cx="164" cy="52" r="12" fill="#0E0E0E" stroke="#3A3D45" stroke-width="2"/>
+        <circle cx="164" cy="52" r="5" fill="#9A9A9A"/>
+      </svg>`,
+    /* Кроссовер (Hyundai Tucson / BYD Song Plus) */
+    crossover: `
+      <svg ${cls} viewBox="0 0 220 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="110" cy="64" rx="90" ry="4" fill="#000" fill-opacity="0.55"/>
+        <path d="M24 48 L26 30 C32 24 44 21 56 20 L84 11 C110 10 138 11 158 22 L190 27 C198 29 202 35 202 44 L198 52 L24 52 Z" fill="#2B2E36" stroke="#4D5260" stroke-width="1.5"/>
+        <path d="M62 22 L86 14 C109 13 134 14 150 23 Z" fill="#0A0A0A"/>
+        <path d="M32 34 L188 33" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.75"/>
+        <rect x="190" y="32" width="11" height="4" rx="1.5" fill="#FFFFFF"/>
+        <rect x="24" y="32" width="11" height="4" rx="1.5" fill="#E61919"/>
+        <circle cx="60" cy="51" r="13" fill="#0E0E0E" stroke="#3A3D45" stroke-width="2"/>
+        <circle cx="60" cy="51" r="5.5" fill="#9A9A9A"/>
+        <circle cx="164" cy="51" r="13" fill="#0E0E0E" stroke="#3A3D45" stroke-width="2"/>
+        <circle cx="164" cy="51" r="5.5" fill="#9A9A9A"/>
+      </svg>`,
+    /* Бизнес-седан (Toyota Camry) */
+    business: `
+      <svg ${cls} viewBox="0 0 220 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="110" cy="64" rx="94" ry="4" fill="#000" fill-opacity="0.55"/>
+        <path d="M18 48 L22 36 C28 31 46 28 62 26 L90 15 C112 13 136 14 154 25 L192 31 C200 33 204 39 204 46 L201 52 L18 52 Z" fill="#262930" stroke="#525866" stroke-width="1.5"/>
+        <path d="M68 27 L92 18 C111 16 132 17 148 26 Z" fill="#0A0A0A"/>
+        <path d="M30 38 L192 37" stroke="#CBD5E1" stroke-width="1.2" stroke-opacity="0.65"/>
+        <rect x="192" y="37" width="12" height="3.5" rx="1.5" fill="#FFFFFF"/>
+        <rect x="19" y="38" width="11" height="3.5" rx="1.5" fill="#E61919"/>
+        <circle cx="58" cy="52" r="12" fill="#0E0E0E" stroke="#3A3D45" stroke-width="2"/>
+        <circle cx="58" cy="52" r="5" fill="#CBD5E1"/>
+        <circle cx="166" cy="52" r="12" fill="#0E0E0E" stroke="#3A3D45" stroke-width="2"/>
+        <circle cx="166" cy="52" r="5" fill="#CBD5E1"/>
+      </svg>`,
+    /* Электро-фастбэк (Zeekr 001) */
+    ev: `
+      <svg ${cls} viewBox="0 0 220 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="110" cy="64" rx="94" ry="4" fill="#000" fill-opacity="0.55"/>
+        <path d="M20 47 L26 32 C34 24 54 18 76 15 C104 11 136 13 158 24 L194 31 C201 33 205 39 204 46 L200 52 L20 52 Z" fill="#232730" stroke="#596070" stroke-width="1.5"/>
+        <path d="M52 25 C76 16 116 15 150 25 Z" fill="#080808"/>
+        <path d="M28 36 L194 35" stroke="#E61919" stroke-width="1.3" stroke-opacity="0.85"/>
+        <rect x="191" y="35" width="13" height="3" rx="1.5" fill="#FFFFFF"/>
+        <rect x="21" y="35" width="16" height="3" rx="1.5" fill="#E61919"/>
+        <circle cx="58" cy="52" r="12.5" fill="#0E0E0E" stroke="#454A54" stroke-width="2"/>
+        <circle cx="58" cy="52" r="5" fill="#E61919"/>
+        <circle cx="166" cy="52" r="12.5" fill="#0E0E0E" stroke="#454A54" stroke-width="2"/>
+        <circle cx="166" cy="52" r="5" fill="#E61919"/>
+      </svg>`,
+    /* Премиум-внедорожник (BMW X5) */
+    suv: `
+      <svg ${cls} viewBox="0 0 220 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="110" cy="64" rx="92" ry="4" fill="#000" fill-opacity="0.55"/>
+        <path d="M22 48 L24 25 C28 19 38 15 52 14 L132 13 C144 13 154 18 162 25 L194 28 C201 30 204 36 204 45 L200 52 L22 52 Z" fill="#2A2C32" stroke="#535763" stroke-width="1.5"/>
+        <path d="M46 23 L56 17 L132 16 L152 24 Z" fill="#0A0A0A"/>
+        <path d="M28 34 L196 34" stroke="#9A9A9A" stroke-width="1.2" stroke-opacity="0.75"/>
+        <rect x="192" y="32" width="12" height="4.5" rx="1.5" fill="#FFFFFF"/>
+        <rect x="22" y="31" width="12" height="4.5" rx="1.5" fill="#E61919"/>
+        <circle cx="58" cy="51" r="13.5" fill="#0E0E0E" stroke="#3D414A" stroke-width="2"/>
+        <circle cx="58" cy="51" r="6" fill="#CBD5E1"/>
+        <circle cx="166" cy="51" r="13.5" fill="#0E0E0E" stroke="#3D414A" stroke-width="2"/>
+        <circle cx="166" cy="51" r="6" fill="#CBD5E1"/>
+      </svg>`
+  };
+  return shapes[bodyType] || shapes.sedan;
+}
+
+/* ---------- данные популярных авто (6 пресетов) ---------- */
+const PRESETS = [
+  { id: 'kia-k5', name: 'Kia K5', origin: 'Корея', year: 2021, cc: 1998, fuel: 'petrol', price: 16500, ship: 1800, cur: 'USD', body: 'sedan', spec: '2.0 л · Бензин' },
+  { id: 'tucson', name: 'Hyundai Tucson', origin: 'Корея', year: 2022, cc: 1999, fuel: 'petrol', price: 21000, ship: 2000, cur: 'USD', body: 'crossover', spec: '2.0 л · Бензин' },
+  { id: 'camry', name: 'Toyota Camry', origin: 'ОАЭ/США', year: 2020, cc: 2487, fuel: 'hybrid', price: 23500, ship: 2200, cur: 'USD', body: 'business', spec: '2.5 л · Гибрид' },
+  { id: 'zeekr-001', name: 'Zeekr 001', origin: 'Китай', year: 2024, cc: 0, fuel: 'ev', price: 269000, ship: 12000, cur: 'CNY', body: 'ev', spec: 'Электро' },
+  { id: 'bmw-x5', name: 'BMW X5', origin: 'Европа', year: 2021, cc: 2993, fuel: 'diesel', price: 45000, ship: 2500, cur: 'EUR', body: 'suv', spec: '3.0 л · Дизель' },
+  { id: 'byd-song', name: 'BYD Song Plus', origin: 'Китай', year: 2024, cc: 0, fuel: 'ev', price: 160000, ship: 10000, cur: 'CNY', body: 'crossover', spec: 'Электро' }
+];
+
+/* ---------- направления для вкладки Брокеры ---------- */
+const ROUTES = [
+  { id: 'korea', title: 'Корея', brands: 'Kia / Hyundai', days: 'Срок: 5–7 дней', body: 'sedan' },
+  { id: 'china', title: 'Китай', brands: 'Zeekr / BYD / Li Auto', days: 'Срок: 4–6 дней', body: 'ev' },
+  { id: 'uae', title: 'ОАЭ и США', brands: 'Toyota / Lexus', days: 'Срок: 7–10 дней', body: 'business' },
+  { id: 'europe', title: 'Европа', brands: 'BMW / Mercedes', days: 'Срок: 6–9 дней', body: 'suv' }
+];
+
 /* ---------- безопасное хранилище ---------- */
 const store = {
-  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(_) { return d; } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(_) { return false; } }
+  get(k, d) {
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (_) { return d; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { return false; }
+  }
 };
-function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
 
 /* ---------- вкладки ---------- */
-function show(v){
-  ['home','brokers','history'].forEach(n => $('v-' + n).hidden = n !== v);
-  document.querySelectorAll('nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.view === v) || (b.removeAttribute('aria-current')));
-  document.querySelectorAll('nav button').forEach(b => { if (b.dataset.view === v) b.setAttribute('aria-current','page'); });
+function show(v) {
+  ['home', 'brokers', 'history'].forEach(n => $('v-' + n).hidden = n !== v);
+  document.querySelectorAll('nav button').forEach(b => {
+    if (b.dataset.view === v) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
   if (v === 'brokers') renderBrokers();
   if (v === 'history') renderHistory();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+$('logoBtn').addEventListener('click', () => show('home'));
 
 /* ---------- аккаунты (демо: данные хранятся в браузере) ---------- */
 let user = store.get('rt_sess', null);
-async function hash(pw, salt){
+
+async function hash(pw, salt) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + pw));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
-function paintAuth(){
+
+function paintAuth() {
   $('who').textContent = user ? user.name : '';
   $('authBtn').textContent = user ? 'Выйти' : 'Войти';
 }
+
 let mode = 'login';
-function setMode(m){
+function setMode(m) {
   mode = m;
   $('nameBox').hidden = m !== 'reg';
   $('aSubmit').textContent = m === 'reg' ? 'Создать аккаунт' : 'Войти';
   $('ap').autocomplete = m === 'reg' ? 'new-password' : 'current-password';
-  document.querySelectorAll('.tabs button').forEach(b => b.style.borderColor = b.dataset.t === m ? 'var(--stamp)' : '');
+  document.querySelectorAll('.tabs button').forEach(b => {
+    b.style.borderColor = b.dataset.t === m ? 'var(--acc)' : '';
+    b.style.color = b.dataset.t === m ? 'var(--ink)' : 'var(--mute)';
+  });
   $('aerr').textContent = '';
 }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.t)));
-function openAuth(m){ setMode(m || 'login'); $('authDlg').showModal(); }
+
+function openAuth(m) {
+  setMode(m || 'login');
+  $('authDlg').showModal();
+}
+
 $('aClose').addEventListener('click', () => $('authDlg').close());
 $('authBtn').addEventListener('click', () => {
-  if (user){ user = null; store.set('rt_sess', null); paintAuth(); renderBrokers(); renderHistory(); }
-  else openAuth('login');
+  if (user) {
+    user = null;
+    store.set('rt_sess', null);
+    paintAuth();
+    renderBrokers();
+    renderHistory();
+  } else {
+    openAuth('login');
+  }
 });
+
 $('authForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const email = $('ae').value.trim().toLowerCase(), pw = $('ap').value, name = $('an').value.trim();
+  const email = $('ae').value.trim().toLowerCase();
+  const pw = $('ap').value;
+  const name = $('an').value.trim();
   let msg = '';
   if (!/^\S+@\S+\.\S+$/.test(email)) msg = 'Введите корректную почту.';
   else if (pw.length < 6) msg = 'Пароль должен быть не короче 6 символов.';
   else if (mode === 'reg' && !name) msg = 'Введите имя.';
-  if (msg){ $('aerr').textContent = msg; return; }
+  if (msg) { $('aerr').textContent = msg; return; }
+
   const users = store.get('rt_users', {});
   const salt = String(users[email]?.salt || crypto.getRandomValues(new Uint32Array(2)).join('-'));
   const h = await hash(pw, salt);
-  if (mode === 'reg'){
-    if (users[email]){ $('aerr').textContent = 'Эта почта уже зарегистрирована. Войдите.'; return; }
+
+  if (mode === 'reg') {
+    if (users[email]) { $('aerr').textContent = 'Эта почта уже зарегистрирована. Войдите.'; return; }
     users[email] = { name, salt, h };
-    if (!store.set('rt_users', users)){ $('aerr').textContent = 'Браузер не даёт сохранить данные. Отключите приватный режим.'; return; }
-  } else if (!users[email] || users[email].h !== h){
-    $('aerr').textContent = 'Неверная почта или пароль.'; return;
+    if (!store.set('rt_users', users)) {
+      $('aerr').textContent = 'Браузер не даёт сохранить данные. Отключите приватный режим.';
+      return;
+    }
+  } else if (!users[email] || users[email].h !== h) {
+    $('aerr').textContent = 'Неверная почта или пароль.';
+    return;
   }
+
   user = { email, name: users[email].name };
   store.set('rt_sess', user);
-  $('authDlg').close(); $('authForm').reset(); paintAuth(); renderBrokers(); renderHistory();
+  $('authDlg').close();
+  $('authForm').reset();
+  paintAuth();
+  renderBrokers();
+  renderHistory();
 });
 
-/* ---------- калькулятор ---------- */
-function setFx(){ $('fx').value = CFG.fx[$('cur').value]; }
-$('eur').value = CFG.fx.EUR; setFx();
-$('cur').addEventListener('change', setFx);
-$('fuel').addEventListener('change', () => { $('cc').disabled = $('fuel').value === 'ev'; });
+/* ---------- виджеты быстрого выбора авто (вкладка Расчёт) ---------- */
+let activePresetId = null;
 
-function calc(i){
+function renderPresets() {
+  const grid = $('presetGrid');
+  grid.replaceChildren();
+  PRESETS.forEach(p => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'car-widget' + (activePresetId === p.id ? ' active' : '');
+    btn.innerHTML = `
+      <div class="car-top">
+        <span class="car-tag">${p.origin}</span>
+        <span class="meta">${p.year}</span>
+      </div>
+      <div class="car-svg-wrap">${carSvg(p.body)}</div>
+      <div class="car-title">${p.name}</div>
+      <div class="car-meta">${p.spec} · доставка ${p.ship.toLocaleString('ru-RU')} ${p.cur}</div>
+      <div class="car-price">${p.price.toLocaleString('ru-RU')} ${p.cur}</div>
+    `;
+    btn.addEventListener('click', () => applyPreset(p));
+    grid.append(btn);
+  });
+}
+
+function applyPreset(p, switchToHome = false) {
+  if (switchToHome) show('home');
+  activePresetId = p.id;
+  $('price').value = p.price;
+  $('cur').value = p.cur;
+  setFx();
+  $('ship').value = p.ship;
+  $('fuel').value = p.fuel;
+  $('cc').disabled = p.fuel === 'ev';
+  $('cc').value = p.fuel === 'ev' ? '' : p.cc;
+  $('year').value = p.year;
+  renderPresets();
+  runCalc(p.name, p.body);
+}
+
+/* ---------- калькулятор ---------- */
+function setFx() { $('fx').value = CFG.fx[$('cur').value]; }
+$('eur').value = CFG.fx.EUR;
+setFx();
+$('cur').addEventListener('change', setFx);
+$('fuel').addEventListener('change', () => {
+  $('cc').disabled = $('fuel').value === 'ev';
+  if ($('fuel').value === 'ev') $('cc').value = '';
+});
+
+function calc(i) {
   const value = (i.price + i.ship) * i.fx;
   const age = i.nowYear - i.year;
   let duty = value * CFG.duty;
-  if (age > 7){
-    if (i.cc > 1500 && i.cc <= 3000){
+  if (age > 7) {
+    if (i.cc > 1500 && i.cc <= 3000) {
       const byCc = i.cc * CFG.dutyMidOldEur * i.eur;
       duty = Math.min(Math.max(byCc, value * CFG.dutyMidOldMin), value * CFG.dutyMidOldMax);
     } else {
@@ -306,19 +1564,27 @@ function calc(i){
 }
 
 let last = null;
-$('calc').addEventListener('submit', e => {
-  e.preventDefault();
+
+function runCalc(presetName = '', presetBody = '') {
   const nowYear = new Date().getFullYear();
   const i = {
-    price: +$('price').value, ship: +$('ship').value || 0, fx: +$('fx').value, eur: +$('eur').value,
-    fuel: $('fuel').value, cc: +$('cc').value, year: +$('year').value, nowYear
+    price: +$('price').value,
+    ship: +$('ship').value || 0,
+    fx: +$('fx').value,
+    eur: +$('eur').value,
+    fuel: $('fuel').value,
+    cc: +$('cc').value,
+    year: +$('year').value,
+    nowYear
   };
   if ($('fuel').value === 'ev') i.cc = 0;
+
   let msg = '';
   if (!(i.price > 0)) msg = 'Укажите цену авто.';
   else if (!(i.fx > 0) || !(i.eur > 0)) msg = 'Укажите курсы валют.';
   else if (i.fuel !== 'ev' && !(i.cc >= 600 && i.cc <= 8000)) msg = 'Объём двигателя должен быть от 600 до 8000 см³.';
   else if (!(i.year >= 1990 && i.year <= nowYear + 1)) msg = 'Год выпуска должен быть от 1990 до ' + (nowYear + 1) + '.';
+
   $('err').textContent = msg;
   if (msg) return;
 
@@ -333,115 +1599,306 @@ $('calc').addEventListener('submit', e => {
   if (r.lux) h += row('Спецакциз 10%', fmt(r.lux));
   h += row('Первичная регистрация', r.reg === null ? 'уточняйте' : fmt(r.reg));
   h += row('Итого платежи', fmt(r.total), 'total');
-  h += `<p class="sub" style="margin-top:10px">Авто «под ключ»: <b>${fmt(r.value + r.total)}</b> (стоимость и все платежи)</p>`;
+  h += `<div class="turnkey"><span>Авто «под ключ» (стоимость + все платежи)</span><b>${fmt(r.value + r.total)}</b></div>`;
   $('rows').innerHTML = h;
 
   /* шкала: куда уходят платежи */
-  const parts = [['Пошлина', r.duty, 'c1'], ['НДС', r.vat, 'c2'], ['Утильсбор', r.util, 'c3'], ['Акцизы', r.excise + r.lux, 'c4'], ['Сборы и регистрация', r.fee + (r.reg || 0), 'c5']].filter(p => p[1] > 0);
-  $('split').innerHTML = parts.map(p => `<div style="width:${p[1] / r.total * 100}%;background:var(--${p[2]})"></div>`).join('');
-  $('legend').innerHTML = parts.map(p => `<span><i style="background:var(--${p[2]})"></i>${p[0]} ${Math.round(p[1] / r.total * 100)}%</span>`).join('');
+  const parts = [
+    ['Пошлина', r.duty, 'c1'],
+    ['НДС', r.vat, 'c2'],
+    ['Утильсбор', r.util, 'c3'],
+    ['Акцизы', r.excise + r.lux, 'c4'],
+    ['Сборы и регистрация', r.fee + (r.reg || 0), 'c5']
+  ].filter(p => p[1] > 0);
+
+  $('split').innerHTML = parts.map(p => `<div style="width:${(p[1] / r.total) * 100}%;background:var(--${p[2]})"></div>`).join('');
+  $('legend').innerHTML = parts.map(p => `<span><i style="background:var(--${p[2]})"></i>${p[0]} ${Math.round((p[1] / r.total) * 100)}%</span>`).join('');
 
   let n = `Возраст авто: ${r.age} л. Расчёт предварительный.`;
   if (r.reg === null) n += ' Регистрация авто до 3 лет не включена в итог.';
   $('notes').textContent = n;
-  const label = `${i.year}, ${i.fuel === 'ev' ? 'электро' : i.cc + ' см³'}, ${i.price} ${$('cur').value}`;
-  last = { label, total: r.total, key: r.value + r.total, ts: Date.now() };
+
+  const prefix = presetName ? presetName + ' · ' : '';
+  const label = `${prefix}${i.year}, ${i.fuel === 'ev' ? 'электро' : i.cc + ' см³'}, ${i.price.toLocaleString('ru-RU')} ${$('cur').value}`;
+  const body = presetBody || (i.fuel === 'ev' ? 'ev' : (i.cc >= 2800 ? 'suv' : (i.cc >= 2200 ? 'crossover' : 'sedan')));
+
+  last = { label, total: r.total, key: r.value + r.total, body, ts: Date.now() };
   $('serr').textContent = '';
-  $('calcField').value = `Цена ${i.price} ${$('cur').value}, доставка ${i.ship}, ${i.fuel}, ${i.cc} см3, ${i.year} г. Итого платежей: ${fmt(r.total)}`;
+  $('calcField').value = `${prefix}Цена ${i.price} ${$('cur').value}, доставка ${i.ship}, ${i.fuel}, ${i.cc} см3, ${i.year} г. Итого платежей: ${fmt(r.total)}`;
   $('out').hidden = false;
   $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('calc').addEventListener('submit', e => {
+  e.preventDefault();
+  const activePreset = PRESETS.find(p => p.id === activePresetId);
+  runCalc(activePreset ? activePreset.name : '', activePreset ? activePreset.body : '');
+});
+
+/* Сброс активного пресета при ручном изменении полей */
+['price', 'cur', 'ship', 'fuel', 'cc', 'year'].forEach(id => {
+  $(id).addEventListener('input', () => {
+    if (activePresetId) {
+      activePresetId = null;
+      renderPresets();
+    }
+  });
 });
 
 $('saveBtn').addEventListener('click', () => {
-  if (!user){ openAuth('login'); $('aerr').textContent = 'Войдите, чтобы сохранять расчёты.'; return; }
-  const k = 'rt_hist_' + user.email, list = store.get(k, []);
+  if (!user) {
+    openAuth('login');
+    $('aerr').textContent = 'Войдите, чтобы сохранять расчёты.';
+    return;
+  }
+  const k = 'rt_hist_' + user.email;
+  const list = store.get(k, []);
   list.unshift(last);
   store.set(k, list.slice(0, 30));
-  $('serr').style.color = 'var(--acc)';
+  $('serr').style.color = 'var(--ok)';
   $('serr').textContent = 'Сохранено во вкладке «Мои расчёты».';
 });
 
-function renderHistory(){
-  const box = $('histList'); box.replaceChildren();
-  if (!user){
-    box.append(el('p', null, 'Войдите, чтобы видеть сохранённые расчёты.'));
-    const b = el('button', null, 'Войти'); b.onclick = () => openAuth('login'); box.append(b); return;
-  }
-  const list = store.get('rt_hist_' + user.email, []);
-  if (!list.length){ box.append(el('p', null, 'Пока пусто. Сделайте расчёт и нажмите «Сохранить расчёт».')); return; }
-  const best = Math.min(...list.map(x => x.key));
-  list.forEach((x, idx) => {
-    const c = el('div', 'card broker');
-    c.append(el('h3', null, x.label));
-    c.append(el('div', 'meta', new Date(x.ts).toLocaleDateString('ru-RU')));
-    c.append(el('p', null, `Платежи: ${fmt(x.total)}. Под ключ: ${fmt(x.key)}` + (x.key === best && list.length > 1 ? ' (дешевле всех)' : '')));
-    const d = el('button', 'ghost', 'Удалить'); d.onclick = () => { list.splice(idx, 1); store.set('rt_hist_' + user.email, list); renderHistory(); };
-    c.append(d); box.append(c);
+/* ---------- история / гараж расчётов ---------- */
+function guessBodyFromLabel(label) {
+  const s = (label || '').toLowerCase();
+  if (s.includes('электро') || s.includes('zeekr') || s.includes('ev')) return 'ev';
+  if (s.includes('bmw') || s.includes('x5') || s.includes('suv') || s.includes('3000') || s.includes('2993')) return 'suv';
+  if (s.includes('tucson') || s.includes('byd') || s.includes('кроссовер')) return 'crossover';
+  if (s.includes('camry') || s.includes('lexus')) return 'business';
+  return 'sedan';
+}
+
+function renderBenchmarks() {
+  const bench = $('benchGrid');
+  bench.replaceChildren();
+  const ids = ['kia-k5', 'camry', 'zeekr-001'];
+  ids.forEach(id => {
+    const p = PRESETS.find(x => x.id === id);
+    if (!p) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'car-widget';
+    btn.innerHTML = `
+      <div class="car-top">
+        <span class="car-tag">Эталон</span>
+        <span class="meta">${p.origin}</span>
+      </div>
+      <div class="car-svg-wrap">${carSvg(p.body)}</div>
+      <div class="car-title">${p.name}</div>
+      <div class="car-meta">${p.year} · ${p.spec} · ${p.price.toLocaleString('ru-RU')} ${p.cur}</div>
+    `;
+    btn.addEventListener('click', () => applyPreset(p, true));
+    bench.append(btn);
   });
 }
 
-/* ---------- брокеры и отзывы ---------- */
+function renderHistory() {
+  renderBenchmarks();
+  const box = $('histList');
+  box.replaceChildren();
+  if (!user) {
+    const card = el('div', 'card');
+    card.append(el('p', null, 'Войдите, чтобы видеть сохранённые расчёты в вашем гараже.'));
+    const b = el('button', null, 'Войти');
+    b.onclick = () => openAuth('login');
+    card.append(b);
+    box.append(card);
+    return;
+  }
+  const list = store.get('rt_hist_' + user.email, []);
+  if (!list.length) {
+    const card = el('div', 'card');
+    card.append(el('p', null, 'Пока пусто. Сделайте расчёт и нажмите «Сохранить расчёт в гараж».'));
+    box.append(card);
+    return;
+  }
+  const best = Math.min(...list.map(x => x.key));
+  list.forEach((x, idx) => {
+    const c = el('div', 'card garage-card');
+    const svgBox = el('div', 'garage-svg');
+    svgBox.innerHTML = carSvg(x.body || guessBodyFromLabel(x.label));
+
+    const info = el('div');
+    const title = el('h3', null, x.label);
+    if (x.key === best && list.length > 1) {
+      title.append(el('span', 'best-pill', 'дешевле всех'));
+    }
+    info.append(title);
+    info.append(el('div', 'meta', new Date(x.ts).toLocaleDateString('ru-RU')));
+    info.append(el('p', null, `Платежи: ${fmt(x.total)} · Под ключ: ${fmt(x.key)}`));
+
+    const d = el('button', 'ghost', 'Удалить');
+    d.onclick = () => {
+      list.splice(idx, 1);
+      store.set('rt_hist_' + user.email, list);
+      renderHistory();
+    };
+
+    c.append(svgBox, info, d);
+    box.append(c);
+  });
+}
+
+/* ---------- брокеры и направления ---------- */
 const seed = [
-  { id: 'b1', name: 'Цой Кирилл', city: 'Алматы', reviews: [] },
-  { id: 'b2', name: 'Абудлла', city: 'Шымкент', reviews: [] }
+  { id: 'b1', name: 'Цой Кирилл', city: 'Алматы', route: 'korea', reviews: [] },
+  { id: 'b2', name: 'Абудлла', city: 'Шымкент', route: 'china', reviews: [] }
 ];
 const getBrokers = () => store.get('rt_brokers', seed);
 const saveBrokers = b => store.set('rt_brokers', b);
 const starStr = n => '★'.repeat(n) + '☆'.repeat(5 - n);
 
-function renderBrokers(){
-  const box = $('brokerList'); box.replaceChildren();
-  const brokers = getBrokers();
+let activeRoute = null;
+
+function renderRoutes() {
+  const grid = $('routeGrid');
+  grid.replaceChildren();
+  ROUTES.forEach(rt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'route-card' + (activeRoute === rt.id ? ' active' : '');
+    btn.innerHTML = `
+      <div class="car-top">
+        <span class="car-tag">${rt.title}</span>
+      </div>
+      <div class="car-svg-wrap" style="height:44px;margin:2px 0 8px">${carSvg(rt.body)}</div>
+      <div class="car-title">${rt.brands}</div>
+      <div class="route-days">${rt.days}</div>
+    `;
+    btn.addEventListener('click', () => {
+      activeRoute = activeRoute === rt.id ? null : rt.id;
+      $('routeFilterLabel').textContent = activeRoute ? `Фильтр: ${rt.title} (${rt.brands})` : 'Все направления';
+      renderBrokers();
+    });
+    grid.append(btn);
+  });
+}
+
+function renderBrokers() {
+  renderRoutes();
+  const box = $('brokerList');
+  box.replaceChildren();
+  const allBrokers = getBrokers();
+  const brokers = activeRoute
+    ? allBrokers.filter(b => !b.route || b.route === activeRoute)
+    : allBrokers;
+
+  if (!brokers.length) {
+    const empty = el('div', 'card broker');
+    empty.append(el('p', null, 'По этому направлению пока нет брокеров. Вы можете сбросить фильтр или добавить брокера ниже.'));
+    box.append(empty);
+    return;
+  }
+
   brokers.forEach(b => {
     const c = el('div', 'card broker');
-    c.append(el('h3', null, b.name));
+    const rtObj = ROUTES.find(r => r.id === b.route) || ROUTES[0];
+
+    const topRow = el('div', 'broker-top');
+    const left = el('div');
+    left.append(el('h3', null, b.name));
+
     const avg = b.reviews.length ? b.reviews.reduce((s, r) => s + r.stars, 0) / b.reviews.length : 0;
     const head = el('div', 'meta', b.city + ' · ');
     const st = el('span', 'stars', avg ? starStr(Math.round(avg)) : '☆☆☆☆☆');
     head.append(st, ' ' + (b.reviews.length ? avg.toFixed(1) + ' (' + b.reviews.length + ')' : 'отзывов пока нет'));
-    c.append(head);
+    left.append(head);
+
+    const badge = el('span', 'badge-mini');
+    badge.innerHTML = `${carSvg(rtObj.body, true)}<span>${rtObj.title}: ${rtObj.brands}</span>`;
+    topRow.append(left, badge);
+    c.append(topRow);
+
     b.reviews.forEach(r => {
       const rv = el('div', 'rev');
-      const top = el('div', 'meta', r.u + ' · ' + r.car + ' · ' + new Date(r.ts).toLocaleDateString('ru-RU') + ' ');
+      const rBody = guessBodyFromLabel(r.car);
+      const top = el('div', 'meta');
+      top.innerHTML = `<span class="badge-mini">${carSvg(rBody, true)}<span>${r.car}</span></span>`;
+      top.append(document.createTextNode(` ${r.u} · ${new Date(r.ts).toLocaleDateString('ru-RU')} `));
       top.append(el('span', 'stars', starStr(r.stars)));
       rv.append(top, el('p', null, r.text));
       c.append(rv);
     });
-    if (user){
-      const f = document.createElement('form'); f.style.cssText = 'margin-top:12px;padding:12px';
-      f.innerHTML = '<div class="grid"><div><label>Оценка</label><select name="s"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div><label>Какая машина</label><input name="car" maxlength="40" placeholder="Toyota Camry 2020"></div><div class="full"><label>Ваш отзыв</label><textarea name="t" maxlength="600" placeholder="Сроки, итоговая сумма, совпала ли с расчётом"></textarea></div></div><p class="err"></p><button type="submit">Оставить отзыв</button>';
+
+    if (user) {
+      const f = document.createElement('form');
+      f.style.cssText = 'margin-top:14px;padding:14px;background:var(--field);border:1px solid var(--field-line)';
+      f.innerHTML = `
+        <div class="grid">
+          <div>
+            <label>Оценка</label>
+            <select name="s">
+              <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+            </select>
+          </div>
+          <div>
+            <label>Какая машина</label>
+            <input name="car" maxlength="40" placeholder="Toyota Camry 2020">
+          </div>
+          <div class="full">
+            <label>Ваш отзыв</label>
+            <textarea name="t" maxlength="600" placeholder="Сроки, итоговая сумма, совпала ли с расчётом"></textarea>
+          </div>
+        </div>
+        <p class="err"></p>
+        <button type="submit">Оставить отзыв</button>
+      `;
       f.addEventListener('submit', e => {
         e.preventDefault();
-        const fd = new FormData(f), t = fd.get('t').trim(), car = fd.get('car').trim();
-        if (t.length < 10 || !car){ f.querySelector('.err').textContent = 'Укажите машину и напишите отзыв хотя бы в 10 символов.'; return; }
-        const all = getBrokers(), tgt = all.find(x => x.id === b.id);
+        const fd = new FormData(f);
+        const t = fd.get('t').trim();
+        const car = fd.get('car').trim();
+        if (t.length < 10 || !car) {
+          f.querySelector('.err').textContent = 'Укажите машину и напишите отзыв хотя бы в 10 символов.';
+          return;
+        }
+        const all = getBrokers();
+        const tgt = all.find(x => x.id === b.id);
         tgt.reviews.unshift({ u: user.name, stars: +fd.get('s'), car, text: t, ts: Date.now() });
-        saveBrokers(all); renderBrokers();
+        saveBrokers(all);
+        renderBrokers();
       });
       c.append(f);
     } else {
-      const lb = el('button', 'ghost', 'Войдите, чтобы оставить отзыв'); lb.style.marginTop = '10px'; lb.onclick = () => openAuth('login'); c.append(lb);
+      const lb = el('button', 'ghost', 'Войдите, чтобы оставить отзыв');
+      lb.style.marginTop = '12px';
+      lb.onclick = () => openAuth('login');
+      c.append(lb);
     }
     box.append(c);
   });
 }
+
 $('addBroker').addEventListener('submit', e => {
   e.preventDefault();
-  if (!user){ openAuth('login'); return; }
-  const n = $('bn').value.trim(), c = $('bc').value.trim();
-  if (!n || !c){ $('berr').textContent = 'Заполните название и город.'; return; }
-  const all = getBrokers(); all.push({ id: 'b' + Date.now(), name: n, city: c, reviews: [] });
-  saveBrokers(all); $('addBroker').reset(); $('berr').textContent = ''; renderBrokers();
+  if (!user) { openAuth('login'); return; }
+  const n = $('bn').value.trim();
+  const c = $('bc').value.trim();
+  if (!n || !c) { $('berr').textContent = 'Заполните название и город.'; return; }
+  const all = getBrokers();
+  all.push({ id: 'b' + Date.now(), name: n, city: c, route: activeRoute || 'korea', reviews: [] });
+  saveBrokers(all);
+  $('addBroker').reset();
+  $('berr').textContent = '';
+  renderBrokers();
 });
 
 /* ---------- лиды (Netlify Forms) ---------- */
 $('lead').addEventListener('submit', async e => {
   e.preventDefault();
-  if (!$('nm').value.trim() || !$('ph').value.trim()) { $('lerr').textContent = 'Укажите имя и телефон.'; return; }
+  if (!$('nm').value.trim() || !$('ph').value.trim()) {
+    $('lerr').textContent = 'Укажите имя и телефон.';
+    return;
+  }
   $('lerr').textContent = '';
   const body = new URLSearchParams(new FormData($('lead'))).toString();
   try {
-    const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    const res = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body
+    });
     if (!res.ok) throw new Error();
     $('lead').innerHTML = '<p class="ok">Заявка отправлена. Мы свяжемся с вами.</p>';
   } catch (_) {
@@ -449,8 +1906,9 @@ $('lead').addEventListener('submit', async e => {
   }
 });
 
+/* ---------- инициализация ---------- */
 paintAuth();
-
+renderPresets();
 </script>
 </body>
 </html>
